@@ -1,0 +1,981 @@
+/* ARCHIMEDES GAME STYLES - ENHANCED */
+        .archimedes-game-container {
+            background: linear-gradient(180deg, 
+                #0f172a 0%, 
+                #0f766e 30%, 
+                #0d9488 70%, 
+                #115e59 100%);
+            border-radius: 24px;
+            padding: 30px;
+            color: white;
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 3px solid #14b8a6;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 0 1px rgba(20, 184, 166, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .archimedes-game-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            z-index: 1;
+        }
+
+        .archimedes-game-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, 
+                rgba(20, 184, 166, 0.1) 0%, 
+                transparent 70%);
+            z-index: 0;
+        }
+        
+        .question-box {
+            background: linear-gradient(145deg, 
+                rgba(20, 184, 166, 0.15), 
+                rgba(20, 184, 166, 0.05));
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border-left: 5px solid #14b8a6;
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            z-index: 2;
+        }
+        
+        .question-box h4 {
+            color: #5eead4;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .question-box h4::before {
+            content: '❓';
+            font-size: 1.2em;
+        }
+        
+        .question-box .hint {
+            color: #fbbf24;
+            font-style: italic;
+            margin-top: 16px;
+            padding: 14px;
+            background: linear-gradient(145deg, 
+                rgba(251, 191, 36, 0.15), 
+                rgba(251, 191, 36, 0.05));
+            border-radius: 10px;
+            border-left: 3px solid #fbbf24;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-box .hint::before {
+            content: '💡';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.3;
+            font-size: 1.5em;
+        }
+        
+        .game-content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .prediction-column {
+            flex: 1.2;
+        }
+        
+        .answer-input {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.1), 
+                rgba(255, 255, 255, 0.05));
+            padding: 24px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(20, 184, 166, 0.4);
+            backdrop-filter: blur(12px);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .answer-input:hover {
+            border-color: rgba(20, 184, 166, 0.6);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        
+        .answer-input h4 {
+            color: #5eead4;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .answer-input h4::before {
+            font-size: 1.2em;
+        }
+        
+        .prediction-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .prediction-btn {
+            padding: 20px 15px;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.15), 
+                rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(20, 184, 166, 0.4);
+            border-radius: 16px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+        
+        .prediction-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.1), 
+                transparent);
+            transition: 0.5s;
+        }
+        
+        .prediction-btn:hover {
+            background: linear-gradient(145deg, 
+                rgba(20, 184, 166, 0.3), 
+                rgba(20, 184, 166, 0.1));
+            border-color: #14b8a6;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 
+                0 10px 25px rgba(20, 184, 166, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .prediction-btn:hover::before {
+            left: 100%;
+        }
+        
+        .prediction-btn.selected {
+            background: linear-gradient(145deg, #14b8a6, #0d9488);
+            border-color: #5eead4;
+            box-shadow: 
+                0 0 30px rgba(20, 184, 166, 0.5),
+                0 8px 25px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            animation: pulse-glow 2s infinite;
+        }
+        
+        .btn-emoji {
+            font-size: 32px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            transition: transform 0.3s ease;
+        }
+        
+        .prediction-btn:hover .btn-emoji {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .btn-text {
+            font-weight: bold;
+            font-size: 1em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .water-tank-simulation {
+            margin-bottom: 30px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .water-tank {
+            position: relative;
+            height: 320px;
+            background: linear-gradient(180deg, 
+                #0c4a6e 0%, 
+                #0e7490 40%, 
+                #164e63 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 4px solid #0d9488;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .water-surface {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(180deg, 
+                rgba(20, 184, 166, 0.4), 
+                rgba(20, 184, 166, 0.2));
+            border-bottom: 3px dashed rgba(255, 255, 255, 0.6);
+            animation: water-ripple 4s infinite linear;
+        }
+        
+        .surface-label {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fbbf24;
+            font-weight: bold;
+            font-size: 0.9em;
+            white-space: nowrap;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 6px 16px;
+            border-radius: 20px;
+            z-index: 10;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .water-body {
+            position: absolute;
+            top: 60px;
+            bottom: 60px;
+            left: 0;
+            right: 0;
+            overflow: hidden;
+        }
+        
+        .water-fill {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, 
+                rgba(56, 189, 248, 0.9), 
+                rgba(14, 165, 233, 0.95));
+            box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.2);
+        }
+        
+        .object-in-water {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 72px;
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+            z-index: 5;
+        }
+        
+        .object-in-water.floating {
+            animation: float 3s ease-in-out infinite;
+            opacity: 1;
+        }
+        
+        .object-in-water.suspended {
+            animation: suspend 2s ease-in-out infinite;
+            opacity: 1;
+        }
+        
+        .object-in-water.sinking {
+            animation: sink 3s ease-in forwards;
+            opacity: 1;
+        }
+        
+        .tank-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(180deg, #92400e, #78350f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top: 4px solid #78350f;
+        }
+        
+        .density-info {
+            color: #fbbf24;
+            font-weight: bold;
+            font-size: 1em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            padding: 8px 16px;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 10px;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        .experiment-controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .experiment-btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .experiment-btn::before {
+            font-size: 1.2em;
+        }
+        
+        #testInWaterBtn {
+            background: linear-gradient(145deg, #0ea5e9, #0284c7);
+            color: white;
+        }
+        
+        #testInWaterBtn:hover:not(:disabled):not(.completed) {
+            background: linear-gradient(145deg, #38bdf8, #0ea5e9);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 15px 30px rgba(14, 165, 233, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        #testInWaterBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        #testInWaterBtn.completed {
+            background: linear-gradient(145deg, #10b981, #059669);
+            cursor: not-allowed;
+            animation: success-pulse 2s infinite;
+        }
+        
+        #nextQuestionBtn {
+            background: linear-gradient(145deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+        
+        #nextQuestionBtn:hover {
+            background: linear-gradient(145deg, #a78bfa, #8b5cf6);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 15px 30px rgba(139, 92, 246, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .info-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .status-card, .formula-card, .answer-status {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.15), 
+                rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s ease;
+        }
+        
+        .status-card:hover, .formula-card:hover, .answer-status:hover {
+            transform: translateY(-5px);
+        }
+        
+        .status-card h4, .formula-card h4, .answer-status h4 {
+            color: #fbbf24;
+            margin-bottom: 16px;
+            font-size: 1em;
+            border-bottom: 2px solid rgba(251, 191, 36, 0.4);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        
+        .object-display {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(145deg, 
+                rgba(20, 184, 166, 0.2), 
+                rgba(20, 184, 166, 0.1));
+            border-radius: 16px;
+            border: 2px solid rgba(20, 184, 166, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .object-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, 
+                rgba(20, 184, 166, 0.1) 0%, 
+                transparent 70%);
+            animation: rotate-bg 20s linear infinite;
+        }
+        
+        .object-emoji-large {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+            position: relative;
+            z-index: 2;
+            animation: gentle-bounce 3s ease-in-out infinite;
+        }
+        
+        .object-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #fbbf24;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .object-density {
+            color: #cbd5e1;
+            font-size: 1em;
+            position: relative;
+            z-index: 2;
+            padding: 8px 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .status-item::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #14b8a6, transparent);
+            transition: width 0.6s ease;
+        }
+        
+        .status-item:hover::after {
+            width: 100%;
+        }
+        
+        .formula-display {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid rgba(20, 184, 166, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .formula-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #14b8a6, 
+                transparent);
+        }
+        
+        .formula-main {
+            font-size: 0.9em;
+            color: #14b8a6;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 0 2px 8px rgba(20, 184, 166, 0.3);
+            animation: formula-glow 3s ease-in-out infinite;
+        }
+        
+        .formula-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            font-size: 0.7em;
+        }
+        
+        .calculation {
+            color: #5eead4;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: linear-gradient(145deg, 
+                rgba(20, 184, 166, 0.15), 
+                rgba(20, 184, 166, 0.05));
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1em;
+            border-left: 4px solid #14b8a6;
+            animation: slide-in 0.6s ease-out;
+        }
+        
+        .result {
+            color: #fbbf24;
+            font-weight: bold;
+            padding: 16px;
+            background: linear-gradient(145deg, 
+                rgba(251, 191, 36, 0.15), 
+                rgba(251, 191, 36, 0.05));
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.1em;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            animation: result-pop 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .game-feedback {
+            min-height: 100px;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.1), 
+                rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            padding: 24px;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            margin-top: 25px;
+            backdrop-filter: blur(12px);
+            animation: fade-in 0.8s ease-out;
+        }
+        
+        /* Enhanced Animations */
+        @keyframes float {
+            0%, 100% { 
+                transform: translate(-50%, -20%) rotate(0deg) scale(1);
+                filter: drop-shadow(0 8px 16px rgba(20, 184, 166, 0.4));
+            }
+            25% { 
+                transform: translate(-50%, -25%) rotate(5deg) scale(1.05);
+                filter: drop-shadow(0 12px 24px rgba(20, 184, 166, 0.6));
+            }
+            75% { 
+                transform: translate(-50%, -15%) rotate(-5deg) scale(1.05);
+                filter: drop-shadow(0 12px 24px rgba(20, 184, 166, 0.6));
+            }
+        }
+        
+        @keyframes suspend {
+            0%, 100% { 
+                transform: translate(-50%, -50%);
+                filter: drop-shadow(0 8px 16px rgba(139, 92, 246, 0.4));
+            }
+            50% { 
+                transform: translate(-50%, -52%);
+                filter: drop-shadow(0 12px 24px rgba(139, 92, 246, 0.6));
+            }
+        }
+        
+        @keyframes sink {
+            0% { 
+                transform: translate(-50%, -50%);
+                opacity: 1;
+                filter: drop-shadow(0 8px 16px rgba(239, 68, 68, 0.4));
+            }
+            100% { 
+                transform: translate(-50%, 30%);
+                opacity: 0.7;
+                filter: drop-shadow(0 4px 8px rgba(239, 68, 68, 0.2));
+            }
+        }
+        
+        @keyframes bubbleRise {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+            }
+            100% {
+                transform: translateY(-300px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes water-ripple {
+            0%, 100% {
+                background-position: 0 0;
+            }
+            50% {
+                background-position: 10px 10px;
+            }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 30px rgba(20, 184, 166, 0.5),
+                    0 8px 25px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 0 50px rgba(20, 184, 166, 0.8),
+                    0 12px 35px rgba(0, 0, 0, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            }
+        }
+        
+        @keyframes success-pulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 30px rgba(16, 185, 129, 0.5),
+                    0 8px 25px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    0 0 50px rgba(16, 185, 129, 0.8),
+                    0 12px 35px rgba(0, 0, 0, 0.4);
+            }
+        }
+        
+        @keyframes gentle-bounce {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+            }
+            50% { 
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+        
+        @keyframes formula-glow {
+            0%, 100% {
+                text-shadow: 0 2px 8px rgba(20, 184, 166, 0.3);
+            }
+            50% {
+                text-shadow: 0 2px 20px rgba(20, 184, 166, 0.6);
+            }
+        }
+        
+        @keyframes slide-in {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes result-pop {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes fade-in {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes rotate-bg {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Enhanced Messages */
+        .success-message, .error-message, .victory-message {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            animation: fade-in 0.8s ease-out;
+        }
+        
+        .success-message {
+            background: linear-gradient(145deg, 
+                rgba(34, 197, 94, 0.2), 
+                rgba(34, 197, 94, 0.1));
+            border: 2px solid rgba(34, 197, 94, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .success-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #22c55e, 
+                transparent);
+        }
+        
+        .success-emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+            animation: gentle-bounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 8px 16px rgba(34, 197, 94, 0.3));
+        }
+        
+        .error-message {
+            background: linear-gradient(145deg, 
+                rgba(239, 68, 68, 0.2), 
+                rgba(239, 68, 68, 0.1));
+            border: 2px solid rgba(239, 68, 68, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .error-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #ef4444, 
+                transparent);
+        }
+        
+        .error-emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+            animation: shake 0.5s ease-in-out infinite;
+            filter: drop-shadow(0 8px 16px rgba(239, 68, 68, 0.3));
+        }
+        
+        .victory-message {
+            background: linear-gradient(145deg, 
+                rgba(20, 184, 166, 0.3), 
+                rgba(20, 184, 166, 0.15));
+            border: 2px solid rgba(20, 184, 166, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .victory-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #14b8a6, 
+                transparent);
+            animation: move-line 3s linear infinite;
+        }
+        
+        @keyframes move-line {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .victory-emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+            animation: victory-spin 3s ease-in-out infinite;
+            filter: drop-shadow(0 12px 24px rgba(20, 184, 166, 0.4));
+        }
+        
+        @keyframes victory-spin {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1);
+            }
+            25% { 
+                transform: rotate(90deg) scale(1.2);
+            }
+            50% { 
+                transform: rotate(180deg) scale(1);
+            }
+            75% { 
+                transform: rotate(270deg) scale(1.2);
+            }
+        }
+        
+        /* Bubble Animation for Water */
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(255, 255, 255, 0.8), 
+                rgba(255, 255, 255, 0.2));
+            border-radius: 50%;
+            animation: bubbleRise 3s ease-in infinite;
+        }
+        
+        /* Responsive Enhancements */
+        @media (max-width: 900px) {
+            .game-content {
+                flex-direction: column;
+            }
+            
+            .prediction-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .water-tank {
+                height: 280px;
+            }
+            
+            .object-emoji-large {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .archimedes-game-container {
+                padding: 20px;
+                border-radius: 20px;
+            }
+            
+            .experiment-controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+            
+            .experiment-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .prediction-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .object-emoji-large {
+                font-size: 3rem;
+            }
+            
+            .water-tank {
+                height: 220px;
+            }
+            
+            .status-card, .formula-card, .answer-status {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .archimedes-game-container {
+                padding: 15px;
+            }
+            
+            .question-box, .answer-input {
+                padding: 20px;
+            }
+            
+            .water-tank {
+                height: 180px;
+            }
+        }

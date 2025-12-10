@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Petualangan Fluida Bajak Laut</title>
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS eksternal -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ANIMASI AWAL -->
+    <div id="welcome-animation">
+      <div class="welcome-content">
+        <h1 class="welcome-title">Selamat Datang, Bajak Laut!</h1>
+
+        <div class="welcome-subtitle">
+          <h2>
+            "Kapten, petamu menuntunmu ke lautan misterius. Untuk menemukan
+            harta karun, kamu harus menguasai ilmu fluida statis! Siap
+            berlayar?"
+          </h2>
+        </div>
+
+        <button class="start-button">⚔️ Mulai Petualangan</button>
+      </div>
+    </div>
+
+    <!-- ANIMASI KAPAL -->
+    <div id="ship-animation">
+      <div class="sea">
+        <div class="ship-container">
+          <div class="ship-emoji">⛵</div>
+        </div>
+        <div class="waves"></div>
+      </div>
+      <div class="loading-text">Memulai Petualangan...</div>
+    </div>
+
+    <div class="page-bg">
+      <!-- Container utama -->
+      <main class="center-wrap">
+        <!-- HOME SECTION -->
+        <section id="home" class="page-section active">
+          <div class="navigation-card">
+            <button
+              class="nav-card home-card"
+              id="homeBtn"
+              title="Kembali ke Home"
+            >
+              <div class="card-icon">🏠</div>
+              <div class="card-label">Home</div>
+            </button>
+
+            <h1 class="title">Selamat Datang, Bajak Laut! ⚓</h1>
+
+            <button
+              class="nav-card back-card"
+              id="backBtn"
+              title="Kembali"
+              style="display: none"
+            >
+              <div class="card-icon">🔙</div>
+              <div class="card-label">Back</div>
+            </button>
+          </div>
+
+          <div class="grid-menu">
+            <button class="card" data-target="petaPetualangan">
+              <div class="card-icon">🗺️</div>
+              <div class="card-label">Peta Petualangan</div>
+            </button>
+
+            <button class="card" data-target="game">
+              <div class="card-icon">🎮</div>
+              <div class="card-label">Petualangan</div>
+            </button>
+
+            <button class="card" data-target="latihan">
+              <div class="card-icon">❓</div>
+              <div class="card-label">Tantangan</div>
+            </button>
+
+            <button class="card" data-target="progress">
+              <div class="card-icon">📊</div>
+              <div class="card-label">Pencapaian</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- PETA PETUALANGAN SECTION -->
+        <section id="petaPetualangan" class="page-section">
+          <div class="navigation-card">
+            <button
+              class="nav-card home-card"
+              id="homeBtn2"
+              title="Kembali ke Home"
+            >
+              <div class="card-icon">🏠</div>
+              <div class="card-label">Home</div>
+            </button>
+
+            <h2 class="section-title">🗺️ Peta Petualangan Bajak Laut</h2>
+
+            <button class="nav-card back-card" id="backBtn2" title="Kembali">
+              <div class="card-icon">🔙</div>
+              <div class="card-label">Back</div>
+            </button>
+          </div>
+
+          <div class="treasure-map-container">
+            <!-- Narasi Pembuka -->
+            <div class="map-narrative">
+              <div class="narrative-text">
+                "Kapten, petamu menuntunmu ke lautan misterius. Untuk menemukan
+                harta karun, kamu harus menguasai ilmu fluida statis! Siap
+                berlayar?"
+              </div>
+            </div>
+
+            <!-- Peta Utama -->
+            <div class="hand-drawn-map">
+              <!-- Garis Putus-Putus Jalur Kapal -->
+              <div class="ship-path">
+                <div class="path-line"></div>
+              </div>
+              <!-- Pulau-pulau -->
+              <div class="island-container">
+                <!-- Pulau 1 -->
+                <div class="island active" data-island="1">
+                  <div class="island-icon">🌊</div>
+                  <div class="island-info">
+                    <div class="island-name">Teluk Tekanan Dalam</div>
+                    <div class="island-subtitle">
+                      Tekanan & Tekanan Hidrostatis
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pulau 2 -->
+                <div class="island locked" data-island="2">
+                  <div class="island-icon">⚓</div>
+                  <div class="island-info">
+                    <div class="island-name">Lembah Dongkrak Hidrolik</div>
+                    <div class="island-subtitle">Hukum Pascal</div>
+                  </div>
+                </div>
+
+                <!-- Pulau 3 -->
+                <div class="island locked" data-island="3">
+                  <div class="island-icon">🚢</div>
+                  <div class="island-info">
+                    <div class="island-name">Gua Mengapung Terapung</div>
+                    <div class="island-subtitle">Hukum Archimedes</div>
+                  </div>
+                </div>
+
+                <!-- Pulau 4 -->
+                <div class="island locked" data-island="4">
+                  <div class="island-icon">💧</div>
+                  <div class="island-info">
+                    <div class="island-name">Sungai Lumpur Viskos</div>
+                    <div class="island-subtitle">Viskositas</div>
+                  </div>
+                </div>
+
+                <!-- Pulau 5 -->
+                <div class="island locked" data-island="5">
+                  <div class="island-icon">🦋</div>
+                  <div class="island-info">
+                    <div class="island-name">Danau Kupu-Kupu Air</div>
+                    <div class="island-subtitle">Tegangan Permukaan</div>
+                  </div>
+                </div>
+
+                <!-- Pulau 6 -->
+                <div class="island locked" data-island="6">
+                  <div class="island-icon">🏆</div>
+                  <div class="island-info">
+                    <div class="island-name">Pulau Harta Karun</div>
+                    <div class="island-subtitle">Ujian Akhir</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kapal Bajak Laut -->
+              <div class="pirate-ship" id="pirateShip">
+                <div class="ship-emoji">⛵</div>
+                <div class="ship-wake">~~~</div>
+              </div>
+            </div>
+
+            <!-- Kontrol Peta -->
+            <div class="map-controls">
+              <button class="btn treasure-btn large-btn" id="startAdventureBtn">
+                <span class="btn-icon">🚀</span>
+                <span class="btn-text">Mulai Petualangan</span>
+              </button>
+              <button class="btn pirate-btn large-btn" id="visitIslandBtn">
+                <span class="btn-icon">🏴‍☠️</span>
+                <span class="btn-text">Kunjungi Pulau</span>
+              </button>
+            </div>
+
+            <!-- Status Petualangan -->
+            <!--
+          <div class="adventure-status">
+            <div class="status-item">
+              <span class="status-label">Pulau Aktif:</span>
+              <span class="status-value" id="currentIsland">Teluk Tekanan Dalam</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Progress:</span>
+              <span class="status-value" id="islandProgress">0/6 Pulau</span>
+            </div>
+          </div>
+          --></div>
+        </section>
+
+        <!-- MATERI SECTION -->
+        <section id="materi" class="page-section">
+          <div class="navigation-card">
+            <button
+              class="nav-card home-card"
+              id="homeBtn3"
+              title="Kembali ke Home"
+            >
+              <div class="card-icon">🏠</div>
+              <div class="card-label">Home</div>
+            </button>
+
+            <h2 class="section-title">🗺️ Peta Ilmu Fluida</h2>
+
+            <button class="nav-card back-card" id="backBtn3" title="Kembali">
+              <div class="card-icon">🔙</div>
+              <div class="card-label">Back</div>
+            </button>
+          </div>
+
+          <div class="materi-list">
+            <button class="materi-item" data-topic="Tekanan Hidrostatis">
+              <div class="mi-icon">🌊</div>
+              <div class="mi-text">Tekanan Laut Dalam</div>
+            </button>
+
+            <button class="materi-item" data-topic="Hukum Pascal">
+              <div class="mi-icon">⚓</div>
+              <div class="mi-text">Hukum Katrol Kapal</div>
+            </button>
+
+            <button class="materi-item" data-topic="Hukum Archimedes">
+              <div class="mi-icon">🚢</div>
+              <div class="mi-text">Hukum Apung Kapal</div>
+            </button>
+
+            <button class="materi-item" data-topic="Tegangan Permukaan">
+              <div class="mi-icon">💧</div>
+              <div class="mi-text">Tegangan Permukaan Laut</div>
+            </button>
+
+            <button class="materi-item" data-topic="Aplikasi dalam Kehidupan">
+              <div class="mi-icon">🏴‍☠️</div>
+              <div class="mi-text">Aplikasi di Kapal Bajak Laut</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- GAME SECTION -->
+        <section id="game" class="page-section">
+          <div class="navigation-card">
+            <button
+              class="nav-card home-card"
+              id="homeBtn4"
+              title="Kembali ke Home"
+            >
+              <div class="card-icon">🏠</div>
+              <div class="card-label">Home</div>
+            </button>
+
+            <h2 class="section-title">🎮 Petualangan Bajak Laut</h2>
+
+            <button class="nav-card back-card" id="backBtn4" title="Kembali">
+              <div class="card-icon">🔙</div>
+              <div class="card-label">Back</div>
+            </button>
+          </div>
+
+          <div class="game-list">
+            <!-- ✅ TOMBOL BARU: Duel vs Kraken -->
+            <button class="card game-card" id="krakenDuelBtn">
+              <div class="card-icon">🐙</div>
+              <div class="card-label">Duel vs Kraken</div>
+            </button>
+
+            <button class="card game-card" id="puzzleBtn">
+              <div class="card-icon">🧩</div>
+              <div class="card-label">Eksplorasi Pulau</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- BATTLE QUIZ SECTION -->
+        <section id="battleQuiz" class="page-section">
+          <div class="navigation-card">
+            <button
+              class="nav-card home-card"
+              id="homeBtn5"
+              title="Kembali ke Home"
+            >
+              <div class="card-icon">🏠</div>
+              <div class="card-label">Home</div>
+            </button>
+
+            <h2 class="section-title">⚔️ Duel vs Kraken!</h2>
+
+            <button class="nav-card back-card" id="backBtn5" title="Kembali">
+              <div class="card-icon">🔙</div>
+              <div class="card-label">Back</div>
+            </button>
+          </div>
+
+          <!-- CONTAINER UNTUK GAME DUEL VS KRAKEN -->
+          <div id="battleQuizContainer">
+            <!-- Game duel vs kraken akan di-render di sini oleh JavaScript -->
+          </div>
+        </section>
+
+        <!-- LATIHAN SECTION -->
+        <section id="latihan" class="page-section">
+          <div class="navigation-card">
+            <button
+              class="nav-card home-card"
+              id="homeBtn6"
+              title="Kembali ke Home"
+            >
+              <div class="card-icon">🏠</div>
+              <div class="card-label">Home</div>
+            </button>
+
+            <h2 class="section-title">❓ Tantangan Bajak Laut</h2>
+
+            <button class="nav-card back-card" id="backBtn6" title="Kembali">
+              <div class="card-icon">🔙</div>
+              <div class="card-label">Back</div>
+            </button>
+          </div>
+
+          <div class="quiz-status">
+            <div id="qProgressText">Tantangan 1 dari 5</div>
+            <div id="scoreText">💰: 0/0</div>
+            <div class="bar"><div id="barFill" class="bar-fill"></div></div>
+          </div>
+          <div class="quiz-card" id="quizCard"></div>
+          <div class="quiz-controls">
+            <button id="nextBtn" class="btn pirate-btn">⏭️ Berikutnya</button>
+            <button
+              id="finishBtn"
+              class="btn treasure-btn"
+              style="display: none"
+            >
+              🏁 Selesai
+            </button>
+          </div>
+        </section>
+
+        <!-- PROGRESS SECTION -->
+        <section id="progress" class="page-section">
+          <div class="navigation-card">
+            <button
+              class="nav-card home-card"
+              id="homeBtn7"
+              title="Kembali ke Home"
+            >
+              <div class="card-icon">🏠</div>
+              <div class="card-label">Home</div>
+            </button>
+
+            <h2 class="section-title" id="progressHeading">
+              📊 Pencapaian Bajak Laut
+            </h2>
+
+            <button class="nav-card back-card" id="backBtn7" title="Kembali">
+              <div class="card-icon">🔙</div>
+              <div class="card-label">Back</div>
+            </button>
+          </div>
+
+          <!-- Container untuk semua komponen nilai -->
+          <div class="final-score-container">
+            <!-- Progress Lingkaran di Atas -->
+            <div class="progress-circle-top">
+              <div class="circular-progress-wrapper">
+                <div class="circular-progress">
+                  <svg viewBox="0 0 100 100">
+                    <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+                    <circle
+                      class="circle-progress"
+                      id="circleBar"
+                      cx="50"
+                      cy="50"
+                      r="45"
+                    ></circle>
+                  </svg>
+                  <div class="progress-text" id="circleText">
+                    <span class="progress-percentage">0%</span>
+                    <div class="progress-label">Total Progress</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Nilai Utama -->
+            <div class="final-score-summary" id="finalScoreSummary">
+              <div class="score-breakdown">
+                <!-- Nilai Quiz -->
+                <div class="score-category">
+                  <div class="score-label">
+                    <span class="score-icon">🎯</span>
+                    Nilai Quiz
+                  </div>
+                  <div class="score-details">
+                    <span class="score-value">0%</span>
+                    <div class="score-bar">
+                      <div class="score-fill" style="width: 0%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Progress Pulau -->
+                <div class="score-category">
+                  <div class="score-label">
+                    <span class="score-icon">🏝️</span>
+                    Progress Pulau
+                  </div>
+                  <div class="score-details">
+                    <span class="score-value">0%</span>
+                    <div class="score-bar">
+                      <div class="score-fill" style="width: 0%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nilai Akhir -->
+                <div class="final-score">
+                  <div class="final-label">
+                    <span class="final-icon">🏆</span>
+                    Nilai Akhir
+                  </div>
+                  <span class="final-value">0%</span>
+                  <div class="final-grade">
+                    <span class="grade-icon">🌊</span>
+                    <span class="grade-badge">Calon Bajak Laut</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sistem Penilaian -->
+              <div class="score-explanation">
+                <strong>📊 Sistem Penilaian:</strong>
+                <ul>
+                  <li>50% dari rata-rata nilai Quiz</li>
+                  <li>
+                    50% dari progress menjelajahi pulau
+                    <span class="pulau-badge">0/6</span>
+                  </li>
+                  <li>Nilai akhir = (Quiz + Pulau) ÷ 2</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Card untuk Tombol Reset dan Save -->
+            <div class="score-actions-card">
+              <div class="actions-buttons">
+                <button class="action-btn reset" id="resetProgressBtn">
+                  <span class="btn-icon">🔄</span>
+                  Reset Pencapaian
+                </button>
+                <button class="action-btn save" id="exportBtn">
+                  <span class="btn-icon">💾</span>
+                  Simpan Harta
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Pencapaian -->
+          <div class="result-table">
+            <h4>📜 Catatan Petualangan</h4>
+            <!-- ✅ TAMBAHKAN INI: Progress Terpisah di dalam card yang sama -->
+            <div class="progress-split-container">
+              <!-- Progress Quiz -->
+              <div class="progress-card">
+                <h5>🎯 Nilai Quiz & Progress</h5>
+                <div id="quizProgressSummary" class="progress-summary">
+                  <!-- Akan diisi oleh JavaScript -->
+                </div>
+              </div>
+
+              <!-- Progress Mini Games -->
+              <div class="progress-card">
+                <h5>🎮 Mini Games</h5>
+                <div id="gameProgressSummary" class="progress-summary">
+                  <!-- Akan diisi oleh JavaScript -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analisis -->
+          <div class="analysis">
+            <h4>🧭 Analisis Petualangan</h4>
+            <div id="analysisText">
+              Belum ada data analisis. Mulai petualangan untuk melihat analisis!
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- JS eksternal -->
+
+    <script src="script.js"></script>
+    <script src="diving-game.js"></script>
+    <script src="pascal-game.js"></script>
+    <script src="archimedes-game.js"></script>
+    <script src="appications-game.js"></script>
+    <script src="surface-tension-game.js"></script>
+    <script src="viscosity-game.js"></script>
+    <script src="kraken.js"></script>
+    <script src="puzzle.js"></script>
+  
+  </body>
+</html>

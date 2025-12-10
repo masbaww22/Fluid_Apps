@@ -1,0 +1,1342 @@
+.diver-game-container {
+  --ocean-deep: #0a1128;
+  --ocean-dark: #001f3f;
+  --ocean-medium: #003366;
+  --ocean-light: #00509e;
+  --ocean-turquoise: #40b3a2;
+  --ocean-cyan: #4ecdc4;
+  --ocean-biolum: #7df9ff;
+  --ocean-glow: #00ffff;
+  --white: #ffffff;
+  --white-transparent: rgba(255, 255, 255, 0.9);
+  --light-gray: #e6e6e6;
+  --medium-gray: #cccccc;
+  --dark-gray: #333333;
+  --accent-gold: #ffd700;
+  --accent-emerald: #50c878;
+  --accent-coral: #ff7f50;
+  --accent-danger: #ff4757;
+  --accent-success: #2ed573;
+  --accent-warning: #ffa502;
+  --shadow-light: 0 4px 6px rgba(0, 31, 63, 0.1);
+  --shadow-medium: 0 6px 12px rgba(0, 31, 63, 0.15);
+  --shadow-heavy: 0 10px 25px rgba(0, 31, 63, 0.25);
+  --shadow-glow: 0 0 20px rgba(125, 249, 255, 0.5);
+  --gradient-ocean: linear-gradient(180deg, var(--ocean-light) 0%, var(--ocean-medium) 30%, var(--ocean-dark) 70%, var(--ocean-deep) 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(0, 80, 158, 0.9) 0%, rgba(0, 63, 127, 0.8) 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 30px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-monospace: 'Courier New', 'Roboto Mono', monospace;
+}
+
+.diver-game-container * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.diver-game-container {
+  font-family: var(--font-primary);
+  color: var(--white);
+  background: var(--ocean-deep);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.diver-game-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(64, 179, 162, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(78, 205, 196, 0.1) 0%, transparent 50%), radial-gradient(circle at 40% 50%, rgba(125, 249, 255, 0.05) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.diver-game-header {
+  background: var(--gradient-surface);
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: 0 0 var(--border-radius-xl) var(--border-radius-xl);
+  box-shadow: var(--shadow-heavy);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--space-sm);
+}
+
+.diver-game-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--ocean-biolum), transparent);
+  animation: waveGlow 3s infinite;
+}
+
+.diver-mission-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--ocean-turquoise), var(--ocean-cyan));
+  color: var(--ocean-deep);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--border-radius-lg);
+  font-weight: bold;
+  font-size: 0.9em;
+  margin-bottom: var(--space-sm);
+  box-shadow: var(--shadow-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.diver-game-header h3 {
+  font-size: 1.3em;
+  margin-bottom: var(--space-xs);
+  background: linear-gradient(90deg, var(--white), var(--ocean-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.diver-story-text {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: var(--space-md);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--space-sm);
+  border: 1px solid rgba(64, 179, 162, 0.2);
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+.diver-story-text strong {
+  color: var(--ocean-cyan);
+}
+
+.diver-challenge-box {
+  background: linear-gradient(135deg, rgba(0, 80, 158, 0.3), rgba(64, 179, 162, 0.2));
+  border-left: 4px solid var(--ocean-biolum);
+  padding: var(--space-md);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--space-md);
+  display: flex;
+  gap: var(--space-md);
+  animation: pulseBorder 2s infinite;
+}
+
+.diver-challenge-icon {
+  font-size: 1.5em;
+  color: var(--ocean-biolum);
+}
+
+.diver-challenge-text {
+  flex: 1;
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+.diver-challenge-text strong {
+  color: var(--ocean-cyan);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.diver-attempts-counter {
+  display: none;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 0.9em;
+  color: var(--medium-gray);
+}
+
+.diver-attempt-icon {
+  color: var(--accent-gold);
+}
+
+.diver-attemptCount {
+  font-weight: bold;
+  color: var(--white);
+  background: rgba(255, 215, 0, 0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.diver-hint-btn {
+  background: linear-gradient(135deg, var(--ocean-turquoise), var(--ocean-cyan));
+  color: var(--ocean-deep);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.diver-hint-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.diver-game-content {
+  display: flex;
+  gap: var(--space-sm);
+  padding: 0 var(--space-xl);
+  margin-bottom: var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto var(--space-xl);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.diver-ocean-column {
+  flex: 1.2;
+  min-width: 300px;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.diver-ocean-container {
+  width: 100%;
+  height: 300px;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  position: relative;
+  background: var(--gradient-ocean);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5), var(--shadow-heavy);
+  border: 2px solid rgba(64, 179, 162, 0.3);
+}
+
+.diver-ocean-light-rays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.diver-ray {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: rayMove 15s linear infinite;
+}
+
+.diver-diver {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  transition: top 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.diver-diver-emoji {
+  font-size: 3em;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  animation: diverBob 3s ease-in-out infinite;
+}
+
+.diver-diver-bubble {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5em;
+  animation: bubbleFloat 2s ease-in-out infinite;
+}
+
+.diver-marine-life {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.diver-marine-creature {
+  position: absolute;
+  font-size: 2em;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  animation: marineFloat 6s ease-in-out infinite;
+  cursor: help;
+  transition: transform var(--transition-normal);
+}
+
+.diver-marine-creature:hover {
+  transform: scale(1.2);
+  animation-play-state: paused;
+}
+
+.diver-simple-markers {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-md) 0;
+}
+
+.diver-simple-marker {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  color: var(--white);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.diver-bubble-system {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.diver-bubble {
+  position: absolute;
+  background: radial-gradient(circle at 30% 30%, var(--white-transparent), rgba(173, 216, 230, 0.3));
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: bubbleRise linear infinite;
+}
+
+.diver-bubble.diver-small {
+  width: 8px;
+  height: 8px;
+}
+
+.diver-bubble.diver-medium {
+  width: 12px;
+  height: 12px;
+}
+
+.diver-bubble.diver-large {
+  width: 18px;
+  height: 18px;
+}
+
+.diver-movement-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--white-transparent), rgba(173, 216, 230, 0.3));
+}
+
+.diver-diver-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: rgba(0, 31, 63, 0.5);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(64, 179, 162, 0.3);
+  gap: var(--space-lg);
+  margin-top: var(--space-xs);
+  width: 100%;
+  height: 80px;
+  flex-wrap: nowrap;
+}
+
+.diver-control-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1em;
+  font-weight: bold;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.diver-control-btn i {
+  margin: 0;
+  font-size: 1em;
+}
+
+.diver-up-btn {
+  background: linear-gradient(135deg, var(--ocean-cyan), var(--ocean-turquoise));
+  color: var(--ocean-deep);
+  order: 1;
+}
+
+.diver-up-btn:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: var(--shadow-glow);
+}
+
+.diver-down-btn {
+  background: linear-gradient(135deg, var(--ocean-light), var(--ocean-medium));
+  color: var(--white);
+  order: 3;
+}
+
+.diver-down-btn:hover:not(:disabled) {
+  transform: translateY(3px) scale(1.1);
+  box-shadow: 0 0 20px rgba(0, 80, 158, 0.5);
+}
+
+.diver-treasure-btn {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  background: linear-gradient(135deg, var(--accent-gold), #ffed4e);
+  color: var(--ocean-deep);
+  border: none;
+  border-radius: 50%;
+  font-size: 2em;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  order: 2;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.diver-treasure-btn i {
+  margin: 0;
+  font-size: 1em;
+}
+
+.diver-treasure-btn:hover:not(:disabled) {
+  transform: scale(1.15);
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.7), var(--shadow-glow);
+}
+
+.diver-treasure-btn.diver-ready {
+  animation: treasurePulse 1.5s infinite;
+}
+
+.diver-treasure-btn.diver-wrong {
+  background: linear-gradient(135deg, var(--accent-danger), #ff6b81);
+  animation: shake 0.5s ease-in-out;
+}
+
+.diver-treasure-btn.diver-completed {
+  background: linear-gradient(135deg, var(--accent-success), #7bed9f);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.diver-zone-display {
+  background: rgba(0, 31, 63, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-md);
+  text-align: center;
+  border: 1px solid rgba(64, 179, 162, 0.3);
+  box-shadow: var(--shadow-medium);
+  width: 100%;
+}
+
+.diver-zone-indicator {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--white);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--ocean-medium);
+  transition: all var(--transition-normal);
+}
+
+.diver-zone-depth {
+  font-size: 1.1em;
+  color: var(--ocean-cyan);
+}
+
+.diver-zone-depth span {
+  font-weight: bold;
+  color: var(--white);
+}
+
+.diver-info-column {
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.diver-status-card,
+.diver-pressure-chart,
+.diver-formula-card,
+.diver-marine-log {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-md);
+  border: 1px solid rgba(64, 179, 162, 0.2);
+  box-shadow: var(--shadow-medium);
+}
+
+.diver-status-card h4,
+.diver-pressure-chart h4,
+.diver-formula-card h4,
+.diver-marine-log .diver-log-header {
+  color: var(--ocean-cyan);
+  margin-bottom: var(--space-sm);
+  font-size: 0.9em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diver-status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.diver-status-item:last-child {
+  border-bottom: none;
+}
+
+.diver-status-label {
+  color: var(--medium-gray);
+  font-size: 0.8em;
+}
+
+.diver-status-value {
+  font-weight: bold;
+  color: var(--white);
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+}
+
+.diver-chart-container {
+  display: flex;
+  height: 150px;
+  background: rgba(0, 31, 63, 0.3);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(64, 179, 162, 0.2);
+}
+
+.diver-chart-y-axis {
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  padding: var(--space-md);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--medium-gray);
+  font-size: 0.9em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diver-chart-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+}
+
+.diver-chart-bar-container {
+  flex: 1;
+  background: rgba(0, 31, 63, 0.5);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(64, 179, 162, 0.2);
+}
+
+.diver-chart-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, var(--ocean-cyan), var(--ocean-turquoise));
+  transition: height 0.5s ease;
+  border-radius: 0 0 4px 4px;
+}
+
+.diver-chart-x-axis {
+  padding-top: var(--space-md);
+  text-align: center;
+  color: var(--medium-gray);
+  font-size: 0.9em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.diver-formula-display {
+  background: rgba(0, 31, 63, 0.5);
+  padding: var(--space-lg);
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(64, 179, 162, 0.3);
+}
+
+.diver-formula-main {
+  font-family: var(--font-monospace);
+  font-size: 1em;
+  text-align: center;
+  color: var(--ocean-biolum);
+  margin-bottom: var(--space-xs);
+  font-weight: bold;
+}
+
+.diver-formula-details {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius-sm);
+}
+
+.diver-formula-details div {
+  font-family: var(--font-monospace);
+  color: var(--light-gray);
+  font-size: 0.6em;
+}
+
+.diver-calculation {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  color: var(--white);
+  text-align: center;
+  margin-bottom: var(--space-sm);
+  padding: var(--space-sm);
+  background: rgba(64, 179, 162, 0.1);
+  border-radius: var(--border-radius-sm);
+}
+
+.diver-result {
+  font-family: var(--font-monospace);
+  font-size: 1em;
+  color: var(--accent-gold);
+  text-align: center;
+  font-weight: bold;
+  padding: var(--space-md);
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.diver-marine-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.diver-log-items {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 150px;
+  padding-right: var(--space-xs);
+}
+
+.diver-log-items::-webkit-scrollbar {
+  width: 6px;
+}
+
+.diver-log-items::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.diver-log-items::-webkit-scrollbar-thumb {
+  background: var(--ocean-turquoise);
+  border-radius: 3px;
+}
+
+.diver-empty-log {
+  color: var(--medium-gray);
+  text-align: center;
+  padding: var(--space-xl);
+  font-style: italic;
+}
+
+.diver-log-item {
+  background: rgba(64, 179, 162, 0.1);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-xs);
+  border-radius: var(--border-radius-sm);
+  border-left: 3px solid var(--ocean-turquoise);
+  font-size: 0.95em;
+  transition: all var(--transition-fast);
+}
+
+.diver-log-item:hover {
+  background: rgba(64, 179, 162, 0.2);
+  transform: translateX(4px);
+}
+
+.diver-bottom-section {
+  padding: 20px var(--space-xl);
+  background: rgba(5, 15, 26, 0.8);
+  border-radius: 15px 15px 0 0;
+  border-top: 1px solid rgba(125, 249, 255, 0.3);
+  border-bottom: 1px solid rgba(125, 249, 255, 0.1);
+  max-width: 1200px;
+  margin: 0 auto;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  position: relative;
+}
+
+.diver-bottom-section {
+  box-shadow: 0 -5px 20px rgba(125, 249, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.diver-status-feedback-container {
+  margin-bottom: var(--space-lg);
+}
+
+.diver-game-feedback {
+  background: linear-gradient(135deg, rgba(0, 31, 63, 0.6), rgba(64, 179, 162, 0.3));
+  border-radius: var(--border-radius-md);
+  padding: var(--space-lg);
+  border: 1px solid rgba(64, 179, 162, 0.4);
+  box-shadow: var(--shadow-medium);
+}
+
+.diver-feedback-message {
+  text-align: center;
+  color: var(--light-gray);
+  font-size: 1.1em;
+}
+
+.diver-feedback-hint {
+  background: rgba(0, 0, 0, 0.2);
+  padding: var(--space-md);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  text-align: center;
+  font-size: 1.1em;
+}
+
+.diver-hint-emoji {
+  font-size: 1.3em;
+  margin-right: var(--space-sm);
+}
+
+.diver-error-message {
+  background: rgba(255, 71, 87, 0.1);
+  padding: var(--space-md);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid rgba(255, 71, 87, 0.3);
+  text-align: center;
+}
+
+.diver-error-emoji {
+  font-size: 2em;
+  margin-bottom: var(--space-sm);
+}
+
+.diver-action-buttons {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.diver-btn {
+  padding: var(--space-md) var(--space-xl);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.diver-secondary-btn {
+  background: rgba(64, 179, 162, 0.2);
+  color: var(--ocean-cyan);
+  border: 1px solid rgba(64, 179, 162, 0.4);
+}
+
+.diver-secondary-btn:hover {
+  background: rgba(64, 179, 162, 0.3);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-light);
+}
+
+.diver-back-to-map-btn {
+  background: linear-gradient(135deg, var(--ocean-medium), var(--ocean-dark));
+  color: var(--white);
+  border: 1px solid rgba(64, 179, 162, 0.4);
+  padding: 12px 30px;          
+  font-size: 1.1em;             
+  min-width: 180px;             
+  height: 45px;                 
+  border-radius: 10px;
+}
+
+.diver-back-to-map-btn:hover {
+  background: linear-gradient(135deg, var(--ocean-dark), var(--ocean-medium));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.diver-hint-modal,
+.diver-success-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.diver-modal-content {
+  background: linear-gradient(135deg, rgba(0, 31, 63, 0.95), rgba(0, 80, 158, 0.9));
+  border-radius: var(--border-radius-xl);
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+  border: 1px solid rgba(64, 179, 162, 0.4);
+  animation: modalAppear 0.3s ease-out;
+}
+
+.diver-modal-header {
+  background: linear-gradient(135deg, var(--ocean-medium), var(--ocean-dark));
+  padding: var(--space-lg) var(--space-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(64, 179, 162, 0.4);
+}
+
+.diver-modal-header h3 {
+  color: var(--white);
+  font-size: 1.3em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diver-modal-header.diver-success {
+  background: linear-gradient(135deg, var(--accent-emerald), #27ae60);
+}
+
+.diver-close-modal {
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 2em;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.diver-close-modal:hover {
+  transform: scale(1.2);
+}
+
+.diver-modal-body {
+  padding: var(--space-xl);
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+.diver-hintContent {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: var(--light-gray);
+  background: rgba(0, 0, 0, 0.2);
+  padding: var(--space-lg);
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(64, 179, 162, 0.3);
+}
+
+.diver-success-icon {
+  font-size: 4em;
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  animation: successPulse 2s infinite;
+}
+
+.diver-successMessage {
+  text-align: center;
+  color: var(--accent-gold);
+  margin-bottom: var(--space-xl);
+  font-size: 1.5em;
+}
+
+.diver-treasure-reward {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(64, 179, 162, 0.1));
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-xl);
+  text-align: center;
+  border: 2px solid var(--accent-gold);
+  margin-bottom: var(--space-xl);
+}
+
+.diver-treasure-icon {
+  font-size: 3em;
+  margin-bottom: var(--space-md);
+}
+
+.diver-treasure-info h4 {
+  color: var(--accent-gold);
+  font-size: 1.5em;
+  margin-bottom: var(--space-sm);
+}
+
+.diver-treasure-info p {
+  color: var(--light-gray);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+}
+
+.diver-treasure-value {
+  color: var(--accent-emerald);
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.diver-modal-footer {
+  padding: var(--space-xl) var(--space-xxl);
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(64, 179, 162, 0.3);
+  text-align: center;
+}
+
+.diver-primary-btn {
+  background: linear-gradient(135deg, var(--ocean-cyan), var(--ocean-turquoise));
+  color: var(--ocean-deep);
+  border: none;
+  padding: var(--space-md) var(--space-xxl);
+  font-size: 1.1em;
+}
+
+.diver-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+@keyframes waveGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulseBorder {
+  0%, 100% { border-left-color: var(--ocean-biolum); }
+  50% { border-left-color: var(--ocean-cyan); }
+}
+
+@keyframes rayMove {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes diverBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-15px); }
+}
+
+@keyframes marineFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(5deg); }
+  75% { transform: translateY(10px) rotate(-5deg); }
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+}
+
+@keyframes movementBubbleFloat {
+  0% { transform: translateY(0) translateX(0); opacity: 1; }
+  100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+}
+
+@keyframes treasurePulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), var(--shadow-glow); }
+  50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(64, 179, 162, 0.6), var(--shadow-glow); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+@keyframes modalAppear {
+  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes successPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes treasureGlow {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+
+@keyframes treasureParticle {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+}
+
+@keyframes redFlash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(200px) rotate(360deg); }
+}
+
+@keyframes buttonPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.diver-control-btn::after {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+  z-index: 100;
+  font-weight: normal;
+  border: 1px solid rgba(64, 179, 162, 0.3);
+  box-shadow: var(--shadow-medium);
+}
+
+.diver-control-btn:hover::after {
+  opacity: 1;
+}
+
+.diver-treasure-btn::after {
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+  z-index: 100;
+  font-weight: normal;
+  border: 1px solid rgba(64, 179, 162, 0.3);
+  box-shadow: var(--shadow-medium);
+}
+
+.diver-treasure-btn:hover::after {
+  opacity: 1;
+}
+
+.diver-yellow-btn {
+  background: linear-gradient(135deg, var(--accent-gold), #ffed4e) !important;
+  color: var(--ocean-deep) !important;
+}
+
+.diver-glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.diver-glow-text {
+  text-shadow: 0 0 10px var(--ocean-glow);
+}
+
+.diver-subtle-glow {
+  box-shadow: 0 0 15px rgba(125, 249, 255, 0.3);
+}
+
+.diver-control-btn:active {
+  animation: buttonPulse 0.2s ease;
+}
+
+.diver-treasure-btn:active {
+  animation: buttonPulse 0.3s ease;
+}
+
+.diver-game-container {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.diver-game-content > * {
+  overflow: hidden;
+}
+
+.diver-game-container {
+  --zone-sunlight: rgba(0, 80, 158, 0.95);
+  --zone-twilight: rgba(0, 63, 127, 0.95);
+  --zone-midnight: rgba(11, 61, 95, 0.95);
+  --zone-abyssal: rgba(8, 32, 50, 0.95);
+}
+
+.diver-modal-content {
+  background: linear-gradient(135deg, rgba(0, 31, 63, 0.95), rgba(0, 80, 158, 0.9));
+  transition: background 1s ease;
+}
+
+.diver-modal-content.diver-zone-sunlight {
+  background: linear-gradient(135deg, rgba(74, 144, 226, 0.95), rgba(30, 111, 168, 0.9));
+}
+
+.diver-modal-content.diver-zone-twilight {
+  background: linear-gradient(135deg, rgba(26, 82, 118, 0.95), rgba(15, 76, 117, 0.9));
+}
+
+.diver-modal-content.diver-zone-midnight {
+  background: linear-gradient(135deg, rgba(11, 61, 95, 0.95), rgba(9, 53, 82, 0.9));
+}
+
+.diver-modal-content.diver-zone-abyssal {
+  background: linear-gradient(135deg, rgba(8, 32, 50, 0.95), rgba(5, 15, 26, 0.9));
+}
+
+.diver-modal-header.diver-zone-sunlight {
+  background: linear-gradient(135deg, #4A90E2, #1E6FA8);
+}
+
+.diver-modal-header.diver-zone-twilight {
+  background: linear-gradient(135deg, #1A5276, #0F4C75);
+}
+
+.diver-modal-header.diver-zone-midnight {
+  background: linear-gradient(135deg, #0B3D5F, #093552);
+}
+
+.diver-modal-header.diver-zone-abyssal {
+  background: linear-gradient(135deg, #082032, #050F1A);
+}
+
+.diver-modal-content.diver-zone-sunlight {
+  border: 1px solid rgba(74, 144, 226, 0.6);
+}
+
+.diver-modal-content.diver-zone-twilight {
+  border: 1px solid rgba(64, 179, 162, 0.6);
+}
+
+.diver-modal-content.diver-zone-midnight {
+  border: 1px solid rgba(78, 205, 196, 0.6);
+}
+
+.diver-modal-content.diver-zone-abyssal {
+  border: 1px solid rgba(125, 249, 255, 0.6);
+}
+
+.diver-modal-content,
+.diver-modal-header {
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.diver-hint-modal::before,
+.diver-success-modal::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlay-color);
+  opacity: 0.8;
+  transition: background 1s ease;
+  z-index: -1;
+}
+
+.diver-hint-modal.diver-zone-sunlight::before {
+  background: rgba(0, 80, 158, 0.8);
+}
+
+.diver-hint-modal.diver-zone-twilight::before {
+  background: rgba(0, 63, 127, 0.8);
+}
+
+.diver-hint-modal.diver-zone-midnight::before {
+  background: rgba(11, 61, 95, 0.8);
+}
+
+.diver-hint-modal.diver-zone-abyssal::before {
+  background: rgba(8, 32, 50, 0.8);
+}
+
+@media (max-width: 1024px) {
+  .diver-game-content {
+    flex-direction: column;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+  .diver-ocean-column,
+  .diver-info-column {
+    max-width: 100%;
+    width: 100%;
+  }
+  .diver-ocean-container {
+    height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .diver-game-container {
+    --space-xl: 24px;
+    --space-xxl: 32px;
+  }
+  .diver-game-header,
+  .diver-game-content,
+  .diver-bottom-section {
+    padding: var(--space-lg);
+  }
+  .diver-ocean-container {
+    height: 400px;
+  }
+  .diver-diver-controls {
+    flex-direction: row;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    justify-content: center;
+  }
+  .diver-control-btn {
+    width: 55px;
+    height: 55px;
+    font-size: 1.6em;
+  }
+  .diver-treasure-btn {
+    width: 65px;
+    height: 65px;
+    font-size: 1.8em;
+  }
+  .diver-action-buttons {
+    flex-direction: column;
+  }
+  .diver-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .diver-game-content {
+    padding: 0 var(--space-md);
+  }
+  .diver-ocean-container {
+    height: 350px;
+  }
+  .diver-diver-controls {
+    gap: var(--space-md);
+  }
+  .diver-control-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5em;
+  }
+  .diver-treasure-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 1.7em;
+  }
+  .diver-diver-emoji {
+    font-size: 2em;
+  }
+  .diver-marine-creature {
+    font-size: 1.5em;
+  }
+  .diver-formula-main {
+    font-size: 1em;
+  }
+  .diver-modal-content {
+    width: 95%;
+    margin: var(--space-md);
+  }
+}
+
+@media (max-width: 360px) {
+  .diver-diver-controls {
+    gap: 15px;
+  }
+  .diver-control-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 1.4em;
+  }
+  .diver-treasure-btn {
+    width: 55px;
+    height: 55px;
+    font-size: 1.6em;
+  }
+  .diver-ocean-container {
+    height: 300px;
+  }
+}

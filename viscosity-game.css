@@ -1,0 +1,1265 @@
+/* VISCOSITY GAME STYLES - ENHANCED WITH ANIMATIONS */
+.viscosity-game-container {
+    background: 
+        /* Base gradient dari atas ke bawah */
+        linear-gradient(180deg, 
+            #5a1a09 0%,     /* Darker orange-brown */
+            #7c2d12 15%,    /* Medium orange-brown */
+            #9a3412 40%,    /* Orange-brown */
+            #c2410c 65%,    /* Bright orange */
+            #ea580c 85%,    /* Primary orange */
+            #fb923c 100%    /* Light orange */
+        ),
+        
+        /* Subtle radial glow di tengah */
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(251, 146, 60, 0.2) 0%,
+            rgba(234, 88, 12, 0.1) 30%,
+            transparent 70%
+        ),
+        
+        /* Horizontal gradient untuk depth */
+        linear-gradient(90deg,
+            rgba(124, 45, 18, 0.8) 0%,
+            rgba(154, 52, 18, 0.9) 50%,
+            rgba(124, 45, 18, 0.8) 100%
+        );
+    
+    border-radius: 16px;
+    padding: 25px;
+    color: white;
+    max-width: 1000px;
+    margin: 30px auto;
+    border: 3px solid transparent;
+    
+    /* Border dengan gradient */
+    border-image: linear-gradient(45deg, #ea580c, #f97316, #fb923c) 1;
+    
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.4),
+        0 5px 15px rgba(234, 88, 12, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    
+    position: relative;
+    overflow: hidden;
+    
+    /* Subtle pattern overlay */
+    background-blend-mode: overlay;
+}
+
+/* Glow effect pada corners */
+.viscosity-game-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(251, 191, 36, 0.1) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(251, 191, 36, 0.1) 0%,
+            transparent 50%
+        );
+    pointer-events: none;
+    z-index: 1;
+    animation: cornerGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes containerGlow {
+    0% {
+        box-shadow: 
+            0 10px 30px rgba(0, 0, 0, 0.5),
+            0 0 40px rgba(234, 88, 12, 0.1),
+            0 0 60px rgba(251, 146, 60, 0.05);
+    }
+    100% {
+        box-shadow: 
+            0 10px 30px rgba(0, 0, 0, 0.5),
+            0 0 60px rgba(234, 88, 12, 0.2),
+            0 0 80px rgba(251, 146, 60, 0.1);
+    }
+}
+
+@keyframes cornerGlow {
+    0% {
+        opacity: 0.5;
+        background: 
+            radial-gradient(
+                circle at 20% 20%,
+                rgba(251, 191, 36, 0.1) 0%,
+                transparent 50%
+            ),
+            radial-gradient(
+                circle at 80% 80%,
+                rgba(251, 191, 36, 0.1) 0%,
+                transparent 50%
+            );
+    }
+    100% {
+        opacity: 0.8;
+        background: 
+            radial-gradient(
+                circle at 20% 20%,
+                rgba(251, 191, 36, 0.2) 0%,
+                transparent 50%
+            ),
+            radial-gradient(
+                circle at 80% 80%,
+                rgba(251, 191, 36, 0.2) 0%,
+                transparent 50%
+            );
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .viscosity-game-container {
+        padding: 20px;
+        margin: 20px 15px;
+        background: linear-gradient(180deg, 
+            #7c2d12 0%,
+            #9a3412 30%,
+            #c2410c 70%,
+            #ea580c 100%
+        );
+    }
+}
+
+.question-box {
+    background: rgba(234, 88, 12, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ea580c;
+    animation: questionBoxPulse 4s ease-in-out infinite;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes questionBoxPulse {
+    0%, 100% {
+        background: rgba(234, 88, 12, 0.1);
+        border-left: 4px solid #ea580c;
+    }
+    50% {
+        background: rgba(234, 88, 12, 0.15);
+        border-left: 4px solid #fdba74;
+    }
+}
+
+.question-box h4 {
+    color: #fdba74;
+    margin-bottom: 8px;
+    animation: textShimmer 3s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+    0%, 100% {
+        color: #fdba74;
+        text-shadow: 0 0 5px rgba(253, 186, 116, 0.3);
+    }
+    50% {
+        color: #fbbf24;
+        text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+    }
+}
+
+.question-box .hint {
+    color: #fbbf24;
+    font-style: italic;
+    margin-top: 10px;
+    padding: 8px;
+    background: rgba(251, 191, 36, 0.1);
+    border-radius: 6px;
+    animation: hintReveal 0.5s ease-out;
+}
+
+@keyframes hintReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-content {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    animation: contentAppear 0.8s ease-out;
+}
+
+@keyframes contentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.race-column {
+    flex: 1.2;
+}
+
+.race-track-container {
+    background: rgba(41, 37, 36, 0.8);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #57534e;
+    animation: trackContainerFloat 6s ease-in-out infinite;
+    height: 285px;
+}
+
+@keyframes trackContainerFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.race-track {
+    position: relative;
+    height: 300px;
+    padding: 20px;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 19px,
+            rgba(120, 113, 108, 0.1) 19px,
+            rgba(120, 113, 108, 0.1) 20px
+        );
+}
+
+.finish-line {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    bottom: 20px;
+    width: 4px;
+    height: 220px;
+    background: linear-gradient(to bottom, #22c55e, #16a34a);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    animation: finishLineGlow 2s ease-in-out infinite;
+}
+
+@keyframes finishLineGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px #22c55e;
+    }
+    50% {
+        box-shadow: 0 0 15px #22c55e, 0 0 20px #22c55e;
+    }
+}
+
+.finish-flag {
+    font-size: 24px;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    animation: flagWave 2s ease-in-out infinite;
+}
+
+@keyframes flagWave {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-5deg);
+    }
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+.finish-text {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.8em;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    animation: finishTextGlow 2s ease-in-out infinite;
+}
+
+@keyframes finishTextGlow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+}
+
+.race-lane {
+    margin-bottom: 30px;
+    position: relative;
+    animation: laneEntry 0.5s ease-out backwards;
+}
+
+.race-lane:nth-child(1) { animation-delay: 0.1s; }
+.race-lane:nth-child(2) { animation-delay: 0.2s; }
+.race-lane:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes laneEntry {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.lane-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.fluid-emoji {
+    font-size: 20px;
+    animation: emojiBounce 2s ease-in-out infinite;
+}
+
+@keyframes emojiBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.1);
+    }
+}
+
+.fluid-name {
+    color: #fbbf24;
+    font-weight: bold;
+    animation: nameGlow 3s ease-in-out infinite;
+}
+
+@keyframes nameGlow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(251, 191, 36, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+    }
+}
+
+.track-path {
+    position: relative;
+    height: 40px;
+    background: rgba(68, 64, 60, 0.6);
+    border-radius: 20px;
+    border: 2px solid #57534e;
+    overflow: hidden;
+    animation: trackPathGlow 4s ease-in-out infinite;
+}
+
+@keyframes trackPathGlow {
+    0%, 100% {
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: inset 0 0 20px rgba(234, 88, 12, 0.2);
+    }
+}
+
+.fluid-racer {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 32px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform linear;
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.3),
+        0 0 10px currentColor;
+    z-index: 3;
+    animation: racerReady 2s ease-in-out infinite;
+}
+
+@keyframes racerReady {
+    0%, 100% {
+        box-shadow: 
+            0 4px 6px rgba(0, 0, 0, 0.3),
+            0 0 10px currentColor;
+    }
+    50% {
+        box-shadow: 
+            0 4px 6px rgba(0, 0, 0, 0.3),
+            0 0 20px currentColor,
+            0 0 30px currentColor;
+    }
+}
+
+.fluid-racer.moving {
+    animation: racerMoving 1s linear infinite;
+}
+
+@keyframes racerMoving {
+    0%, 100% {
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        transform: translateY(-50%) scale(1.05);
+    }
+}
+
+.racer-emoji {
+    font-size: 18px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    animation: racerEmojiFloat 2s ease-in-out infinite;
+}
+
+@keyframes racerEmojiFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-2px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(2px) rotate(5deg);
+    }
+}
+
+.fluid-racer.finished {
+    animation: finishCelebration 0.8s ease-out 3;
+}
+
+@keyframes finishCelebration {
+    0% {
+        transform: translateY(-50%) scale(1);
+        box-shadow: 
+            0 4px 6px rgba(0, 0, 0, 0.3),
+            0 0 20px #22c55e;
+    }
+    50% {
+        transform: translateY(-50%) scale(1.3);
+        box-shadow: 
+            0 4px 20px rgba(0, 0, 0, 0.5),
+            0 0 40px #22c55e;
+    }
+    100% {
+        transform: translateY(-50%) scale(1);
+        box-shadow: 
+            0 4px 6px rgba(0, 0, 0, 0.3),
+            0 0 10px #22c55e;
+    }
+}
+
+.start-line {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    bottom: 20px;
+    width: 4px;
+    height: 220px;
+    background: linear-gradient(to bottom, #ef4444, #dc2626);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    animation: startLinePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes startLinePulse {
+    0%, 100% {
+        opacity: 0.8;
+        box-shadow: 0 0 5px #ef4444;
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 15px #ef4444, 0 0 20px #ef4444;
+    }
+}
+
+.start-text {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.8em;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    animation: startTextPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes startTextPulse {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+    }
+}
+
+.angle-control-section {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(234, 88, 12, 0.3);
+    animation: controlSectionSlide 0.6s ease-out;
+    backdrop-filter: blur(5px);
+    height: 260px; 
+}
+
+@keyframes controlSectionSlide {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.angle-control-section h4 {
+    color: #fdba74;
+    margin-bottom: 12px;
+    animation: controlTitleShimmer 3s ease-in-out infinite;
+}
+
+@keyframes controlTitleShimmer {
+    0%, 100% {
+        color: #fdba74;
+        text-shadow: 0 0 5px rgba(253, 186, 116, 0.3);
+    }
+    50% {
+        color: #fbbf24;
+        text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+    }
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.angle-slider {
+    flex: 1;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: linear-gradient(to right, #ea580c, #f97316);
+    border-radius: 4px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.angle-slider:hover {
+    background: linear-gradient(to right, #f97316, #fb923c);
+    box-shadow: 0 0 10px rgba(234, 88, 12, 0.3);
+}
+
+.angle-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fbbf24;
+    cursor: pointer;
+    border: 2px solid #d97706;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 0 10px #fbbf24,
+        0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.angle-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 
+        0 0 15px #fbbf24,
+        0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.angle-slider::-webkit-slider-thumb:active {
+    transform: scale(0.95);
+}
+
+.angle-value {
+    color: #fbbf24;
+    font-weight: bold;
+    min-width: 40px;
+    text-align: center;
+    font-size: 1.2em;
+    animation: valueChange 0.3s ease-out;
+}
+
+@keyframes valueChange {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.angle-visual {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.track-visual {
+    width: 100px;
+    height: 6px;
+    background: linear-gradient(to right, #ea580c, #f97316);
+    border-radius: 3px;
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 0 10px rgba(234, 88, 12, 0.3);
+}
+
+.info-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.status-card, .action-buttons-section, .observation-card{
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: cardAppear 0.5s ease-out backwards;
+}
+
+.answer-status {
+    /* Base Card Styling */
+    background: linear-gradient(135deg, 
+        rgba(30, 41, 59, 0.9) 0%, 
+        rgba(15, 23, 42, 0.9) 100%);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    padding: 24px;
+    
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    /* Layout */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+    position: relative;
+    overflow: hidden;
+    
+    /* Animation */
+    animation: answerStatusEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    /* Glow Effect */
+    box-shadow: 
+        0 0 0 1px rgba(234, 88, 12, 0.2),
+        0 10px 32px rgba(0, 0, 0, 0.4),
+        0 0 50px rgba(234, 88, 12, 0.1);
+}
+
+.status-card { animation-delay: 0.1s; }
+.action-buttons-section { animation-delay: 0.2s; }
+.observation-card { animation-delay: 0.3s; }
+.answer-status { animation-delay: 0.4s; }
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status-card h4, .action-buttons-section h4, .observation-card h4, .answer-status h4 {
+    color: #fbbf24;
+    margin-bottom: 12px;
+    font-size: 1.1em;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+    padding-bottom: 5px;
+    animation: sectionTitleGlow 3s ease-in-out infinite;
+}
+
+@keyframes sectionTitleGlow {
+    0%, 100% {
+        border-bottom-color: rgba(251, 191, 36, 0.3);
+    }
+    50% {
+        border-bottom-color: rgba(251, 191, 36, 0.6);
+        text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+    }
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.status-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.fluid-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+    animation: badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.fluid-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.main-action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.race-action-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.race-action-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(234, 88, 12, 0.3);
+}
+
+.race-action-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.race-action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    animation: disabledPulse 2s ease-in-out infinite;
+}
+
+@keyframes disabledPulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.race-action-btn.completed {
+    background: linear-gradient(135deg, #10b981, #059669);
+    cursor: not-allowed;
+    animation: completedGlow 2s ease-in-out infinite;
+}
+
+@keyframes completedGlow {
+    0%, 100% {
+        box-shadow: 
+            0 4px 15px rgba(16, 185, 129, 0.2),
+            0 0 10px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 4px 20px rgba(16, 185, 129, 0.4),
+            0 0 20px rgba(16, 185, 129, 0.5);
+    }
+}
+
+.observation-placeholder {
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    animation: placeholderFade 3s ease-in-out infinite;
+}
+
+@keyframes placeholderFade {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.race-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    animation: resultAppear 0.5s ease-out backwards;
+}
+
+.result-item:nth-child(1) { animation-delay: 0.1s; }
+.result-item:nth-child(2) { animation-delay: 0.2s; }
+.result-item:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.result-item.winner {
+    background: rgba(34, 197, 94, 0.1);
+    border-left: 3px solid #22c55e;
+    animation: winnerCelebrate 0.8s ease-out 3;
+}
+
+@keyframes winnerCelebrate {
+    0%, 100% {
+        background: rgba(34, 197, 94, 0.1);
+        border-left: 3px solid #22c55e;
+    }
+    50% {
+        background: rgba(34, 197, 94, 0.3);
+        border-left: 3px solid #86efac;
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+    }
+}
+
+.result-item.loser {
+    background: rgba(239, 68, 68, 0.1);
+    border-left: 3px solid #ef4444;
+}
+
+.result-emoji {
+    font-size: 24px;
+    animation: resultEmojiFloat 2s ease-in-out infinite;
+}
+
+@keyframes resultEmojiFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.result-text {
+    flex: 1;
+}
+
+.physics-insight {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(251, 191, 36, 0.1);
+    border-radius: 8px;
+    border-left: 3px solid #fbbf24;
+    animation: insightReveal 0.8s ease-out;
+}
+
+@keyframes insightReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.insight-list {
+    margin-top: 8px;
+    color: #cbd5e1;
+    font-size: 0.9em;
+}
+
+.insight-list div {
+    margin-bottom: 4px;
+    padding-left: 8px;
+    border-left: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.insight-list div:hover {
+    border-left: 2px solid #fbbf24;
+    padding-left: 12px;
+    color: white;
+}
+
+/* Enhanced Animations */
+@keyframes particleFloat {
+    0% {
+        transform: translateX(0) translateY(-50%);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateX(30px) translateY(-50%);
+        opacity: 0;
+    }
+}
+
+@keyframes finishPop {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes finishFlash {
+    0%, 100% { 
+        opacity: 1;
+        filter: brightness(1);
+    }
+    50% { 
+        opacity: 0.3;
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes viscosityConfettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(300px) rotate(360deg) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Victory Message */
+.victory-message {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    background: rgba(234, 88, 12, 0.1);
+    border: 1px solid rgba(234, 88, 12, 0.3);
+    animation: victoryMessageShow 0.6s ease-out;
+}
+
+@keyframes victoryMessageShow {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.victory-emoji {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    display: block;
+    animation: victoryEmojiCelebrate 1s ease-in-out infinite;
+}
+
+@keyframes victoryEmojiCelebrate {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.2) rotate(-10deg);
+    }
+    75% {
+        transform: scale(1.2) rotate(10deg);
+    }
+}
+
+/* Progress Bar Animation */
+.progress-bar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, #ea580c, #f97316);
+    border-radius: 2px;
+    animation: progressFill 2s ease-in-out infinite;
+    background-size: 200% 100%;
+}
+
+@keyframes progressFill {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+/* Loading Animation */
+.loading-dots {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.loading-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fbbf24;
+    animation: loadingDots 1.4s ease-in-out infinite both;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+.loading-dots span:nth-child(3) { animation-delay: 0s; }
+
+@keyframes loadingDots {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive Enhancements */
+@media (max-width: 900px) {
+    .game-content {
+        flex-direction: column;
+    }
+    
+    .race-track {
+        height: 250px;
+    }
+    
+    @keyframes trackContainerFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-3px);
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .race-track {
+        height: 200px;
+    }
+    
+    .track-path {
+        height: 30px;
+    }
+    
+    .fluid-racer {
+        width: 30px;
+        height: 24px;
+    }
+    
+    .racer-emoji {
+        font-size: 14px;
+    }
+    
+    .main-action-buttons button {
+        padding: 10px 15px;
+        font-size: 0.9em;
+    }
+    
+    @keyframes emojiBounce {
+        0%, 100% {
+            transform: translateY(0) scale(1);
+        }
+        50% {
+            transform: translateY(-3px) scale(1.05);
+        }
+    }
+}
+
+/* Additional Utility Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Color-specific animations for different fluids */
+.fluid-water .fluid-racer {
+    animation: waterFlow 3s ease-in-out infinite;
+}
+
+@keyframes waterFlow {
+    0%, 100% {
+        box-shadow: 
+            0 4px 6px rgba(0, 0, 0, 0.3),
+            0 0 10px #3b82f6;
+    }
+    50% {
+        box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.4),
+            0 0 20px #3b82f6,
+            0 0 30px #3b82f6;
+    }
+}
+
+.fluid-oil .fluid-racer {
+    animation: oilFlow 4s ease-in-out infinite;
+}
+
+@keyframes oilFlow {
+    0%, 100% {
+        transform: translateY(-50%) scale(1);
+    }
+    25% {
+        transform: translateY(-50%) scale(1.05);
+    }
+    75% {
+        transform: translateY(-50%) scale(0.95);
+    }
+}
+
+.fluid-honey .fluid-racer {
+    animation: honeyFlow 5s ease-in-out infinite;
+}
+
+@keyframes honeyFlow {
+    0%, 100% {
+        transform: translateY(-50%) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-50%) rotate(-2deg);
+    }
+    75% {
+        transform: translateY(-50%) rotate(2deg);
+    }
+}
